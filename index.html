@@ -192,7 +192,10 @@
   table.heat{ border-collapse:separate; border-spacing:5px; margin:0 auto; }
   table.heat th{ font-size:.72rem; color:var(--ink-soft); font-weight:800; padding:2px; }
   table.heat th.name{ text-align:right; padding-right:10px; white-space:nowrap; font-family:'Baloo 2',cursive; font-size:.84rem; color:var(--ink); }
-  table.heat th.mon{ writing-mode:vertical-rl; transform:rotate(180deg); height:54px; letter-spacing:.5px; }
+  table.heat th.mon{ text-align:center; vertical-align:bottom; width:30px; padding:0 0 5px; line-height:1.12; white-space:nowrap; }
+  table.heat th.mon span{ display:block; }
+  table.heat th.mon .mo{ font-family:'Baloo 2',cursive; font-size:.72rem; color:var(--ink); }
+  table.heat th.mon .yr{ font-size:.6rem; color:var(--ink-soft); font-weight:700; }
   table.heat td{ padding:0; }
   .cell{
     width:30px; height:30px; border-radius:9px; background:#EFEAE4; position:relative;
@@ -581,7 +584,7 @@ function heatColor(ratio){
 
 function buildHeat(){
   let head = '<tr><th class="name"></th>' + MONTHS.map(m=>
-    '<th class="mon">'+m.short+' &rsquo;'+(''+m.year).slice(2)+'</th>'
+    '<th class="mon" scope="col"><span class="mo">'+m.short+'</span><span class="yr">&rsquo;'+(''+m.year).slice(2)+'</span></th>'
   ).join('') + '</tr>';
   const rows = CHILDREN.map(c=>{
     const cells = MONTHS.map((m,mi)=>{
